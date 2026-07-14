@@ -151,3 +151,7 @@ npm run build
 ```
 
 Produces `dist\CondoBase\CondoBase.exe`, `dist\CondoBaseApi\CondoBaseApi.exe`, and the final installer at `installer\output\CondoBase_Setup_1.0.0-pilot.exe`.
+
+## License
+
+[MIT](LICENSE)
