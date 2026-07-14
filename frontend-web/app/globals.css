@@ -1,0 +1,181 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: var(--color-canvas);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(222, 232, 247, 0.88) 42%, rgba(245, 247, 251, 0.94)),
+    var(--color-canvas);
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  font-family: "SF Pro Display", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(23, 32, 51, 0.18);
+  border-radius: 999px;
+}
+
+@layer components {
+  .focus-ring {
+    @apply outline-none ring-0 focus:border-accent focus:ring-4 focus:ring-accent/10;
+  }
+
+  .surface {
+    @apply rounded-card border bg-panel shadow-soft;
+    border-color: var(--color-border);
+    backdrop-filter: blur(var(--blur-surface));
+    -webkit-backdrop-filter: blur(var(--blur-surface));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.68),
+      var(--shadow-soft);
+  }
+
+  .surface-floating {
+    @apply rounded-card border shadow-float;
+    background: var(--color-sidebar);
+    border-color: var(--color-border);
+    backdrop-filter: blur(var(--blur-floating));
+    -webkit-backdrop-filter: blur(var(--blur-floating));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.78),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+      var(--shadow-float);
+  }
+
+  .glass-control {
+    @apply rounded-control border text-text shadow-control;
+    background: var(--glass-control-bg);
+    border-color: var(--color-border);
+    backdrop-filter: blur(var(--blur-control));
+    -webkit-backdrop-filter: blur(var(--blur-control));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.64),
+      var(--shadow-control);
+  }
+
+  .glass-control-hover {
+    background: var(--glass-control-bg-hover);
+  }
+
+  .glass-topbar {
+    border-color: var(--color-border);
+    background: rgba(255, 255, 255, 0.48);
+    backdrop-filter: blur(var(--blur-floating));
+    -webkit-backdrop-filter: blur(var(--blur-floating));
+  }
+
+  .liquid-shell {
+    min-height: 100vh;
+    background:
+      linear-gradient(120deg, rgba(255, 255, 255, 0.86), rgba(229, 238, 250, 0.72) 46%, rgba(247, 249, 252, 0.9)),
+      linear-gradient(180deg, #f8fbff, #edf2f9);
+  }
+
+  .liquid-auth-page {
+    @apply flex min-h-screen items-center justify-center px-4 py-8 text-text;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(224, 233, 246, 0.86) 46%, rgba(249, 250, 252, 0.95)),
+      var(--color-canvas);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--hairline), transparent);
+  }
+
+  .liquid-motion {
+    transition: var(--motion-liquid);
+  }
+
+  .mac-window-controls {
+    @apply flex items-center gap-2;
+  }
+
+  .mac-window-dot {
+    @apply h-3 w-3 rounded-full shadow-sm;
+  }
+
+  .mac-window-dot-close {
+    background: #ff5f57;
+  }
+
+  .mac-window-dot-minimize {
+    background: #febc2e;
+  }
+
+  .mac-window-dot-expand {
+    background: #28c840;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .surface,
+  .surface-floating,
+  .glass-control,
+  .glass-topbar {
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-motion {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .surface,
+  .surface-floating,
+  .glass-control,
+  .glass-topbar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .surface,
+  .surface-floating,
+  .glass-control,
+  .glass-topbar {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}

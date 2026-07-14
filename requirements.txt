@@ -1,0 +1,22 @@
+# Desktop client dependencies.
+customtkinter>=5.2.2
+httpx>=0.27.0
+openpyxl>=3.1.2
+python-dotenv>=1.0.1
+pytest>=8.0.0
+pywin32>=306
+
+# app/local_api.py spawns backend/condobase_api.py with the same interpreter
+# running the desktop app (no separate venv), so this environment also needs
+# every backend dependency. backend/requirements.txt remains the source of
+# truth for the backend itself (standalone/container use); keep this list in
+# sync with it.
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+SQLAlchemy>=2.0.30
+alembic>=1.13.2
+pydantic[email]>=2.8.0
+psycopg2-binary>=2.9.9
+PyJWT>=2.8.0
+bcrypt>=4.1.0
+anthropic>=0.69.0

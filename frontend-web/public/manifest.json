@@ -1,0 +1,19 @@
+{
+  "name": "CondoBase Cloud",
+  "short_name": "CondoBase",
+  "version": "1.0.0-pilot",
+  "description": "Gestao de unidades condominiais pelo navegador e PWA.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

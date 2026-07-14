@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env.production
+    environment:
+      POSTGRES_DB: condobase
+      POSTGRES_USER: condobase
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - condobase-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U condobase -d condobase"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env.production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - condobase-backups:/app/backups
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: ../frontend-web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_CONDOBASE_API_URL: ${NEXT_PUBLIC_CONDOBASE_API_URL}
+    restart: unless-stopped
+    depends_on:
+      - api
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - api
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/condobase.conf:/etc/nginx/conf.d/default.conf:ro
+      - condobase-certbot-www:/var/www/certbot
+      - condobase-letsencrypt:/etc/letsencrypt
+
+volumes:
+  condobase-postgres-data:
+  condobase-backups:
+  condobase-certbot-www:
+  condobase-letsencrypt:

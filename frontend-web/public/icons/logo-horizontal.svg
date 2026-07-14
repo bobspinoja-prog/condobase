@@ -1,0 +1,9 @@
+<svg width="310" height="82" viewBox="0 0 310 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="82" height="82" rx="20" fill="#0B1120"/>
+  <rect x="18" y="18" width="46" height="46" rx="9" fill="#111827" stroke="#263244" stroke-width="2"/>
+  <path d="M26 29H56M26 41H56M26 53H56M30 26V56M42 26V56M54 26V56" stroke="#263244" stroke-width="1.5"/>
+  <path d="M52 28H34C29 28 26 31 26 36V46C26 51 29 54 34 54H52" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="56" cy="28" r="5" fill="#0891B2"/>
+  <text x="100" y="40" fill="#E5E7EB" font-family="Inter, Segoe UI, Arial" font-size="28" font-weight="700">CondoBase</text>
+  <text x="102" y="61" fill="#94A3B8" font-family="Inter, Segoe UI, Arial" font-size="13">Cloud Platform</text>
+</svg>

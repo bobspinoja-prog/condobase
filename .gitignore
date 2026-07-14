@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.spec.bak
+
+# PyInstaller intermediates (the finished installer in installer/output/ is tracked)
+build/
+dist/
+installer/*.log
+
+# Local runtime data / secrets
+.env
+backend/.env
+data/*.db
+data/*.db-*
+data/desktop_config.json
+backups/*.db
+exports/*.xlsx
+logs/*.log
+
+# Old build dumps / archived pilot copies (not source, not needed in git history)
+homologation/
+release/
+
+# Downloaded PostgreSQL binaries + throwaway local test cluster used for
+# one-off migration verification (not source, ~1.2GB, never needed in git)
+tools/postgresql-16.14-2-windows-x64-binaries.zip
+tools/postgresql-16.14-2/
+tools/pgdata-homologation/
+tools/pg-homologation.log
+
+# Claude Code local harness state (not part of the application)
+.claude/
+.agents/
+
+# Superseded internal progress notes from earlier development phases,
+# consolidated into the single final README.md
+FINAL_RELEASE_REPORT.md
+FISCALIZACAO_MODULE_REPORT.md
+HOMOLOGATION_REPORT.md
+LOGIN_HOST_PERMISSIONS_REVIEW.md
+PERMISSIONS_MODEL.md
+PRODUCT_REPOSITIONING_DESKTOP_FISCALIZACAO.md
+RELEASE_1_0.md
+RELEASE_1_1_DESKTOP_FISCALIZACAO.md
+RELEASE_MANIFEST.json
+RELEASE_NOTES_v1.0.0_Pilot.md
+ROADMAP.md
+UI_UX_LIQUID_GLASS_REPORT.md
+WEB_PORTAL_REPORT.md
+
+# Node / Next.js (frontend-web)
+frontend-web/node_modules/
+frontend-web/.next/
+frontend-web/out/
+frontend-web/.env.local
+frontend-web/.env.production
+frontend-web/.env.staging
+frontend-web/tsconfig.tsbuildinfo
+frontend-web/dev_server.log
+frontend-web/npm-debug.log*
+
+# Editor/OS
+.DS_Store
+Thumbs.db
