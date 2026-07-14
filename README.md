@@ -4,6 +4,12 @@
 >
 > This started as an internal pilot for a condominium administrator. The client discontinued the initiative before commercial launch, so it is published here, finished and self-contained, as a portfolio piece. The application UI itself is in Brazilian Portuguese (its original target audience); this README is in English for readability.
 
+<p align="center">
+  <img src="docs/screenshots/login.png" alt="CondoBase login screen" width="46%" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/dashboard.png" alt="CondoBase units dashboard with demo data" width="46%" />
+</p>
+
 ## Try it in one click
 
 1. Download the installer: [`installer/output/CondoBase_Setup_1.0.0-pilot.exe`](installer/output/CondoBase_Setup_1.0.0-pilot.exe).
